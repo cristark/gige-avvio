@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gige</title>
+<meta name="theme-color" content="#15161a">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icona-192.png">
+<link rel="icon" type="image/png" sizes="512x512" href="icona-512.png">
+<link rel="apple-touch-icon" sizes="180x180" href="icona-180.png">
+<script>
+  // Pagina di avvio di Gige: dopo la prima configurazione porta subito all'app.
+  var GIGE = 'https://claude.ai/artifact/N46TydajsgJKKtCwvaSHnx';
+  var pronto = false;
+  try { pronto = localStorage.getItem('gige-pronto') === '1'; } catch (e) {}
+  if (pronto && location.hash !== '#istruzioni') location.replace(GIGE);
+  function vai() { try { localStorage.setItem('gige-pronto', '1'); } catch (e) {} location.replace(GIGE); }
+</script>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #15161a; color: #ececee; font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width: 360px; padding: 32px 24px; display: flex; flex-direction: column; gap: 18px; }
+  img { width: 72px; height: 72px; border-radius: 18px; }
+  h1 { margin: 0; font-size: 26px; }
+  ol { margin: 0; padding-left: 20px; color: #b9b9c0; }
+  li { margin: 6px 0; }
+  b { color: #ececee; }
+  button { appearance: none; border: 0; border-radius: 14px; padding: 15px 18px; background: #E6B04A; color: #15161a; font: 600 16px system-ui, sans-serif; cursor: pointer; }
+  p { margin: 0; color: #8d8d95; font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="icona-192.png" alt="">
+  <h1>Gige</h1>
+  <ol>
+    <li>Tocca il menu <b>⋮</b> di Firefox e scegli <b>Aggiungi alla schermata principale</b> (o <b>Installa</b>).</li>
+    <li>Conferma il nome <b>Gige</b>.</li>
+    <li>Poi tocca qui sotto: da ora in poi l'icona aprirà direttamente Gige.</li>
+  </ol>
+  <button onclick="vai()">Ho aggiunto l'icona, apri Gige</button>
+  <p>Per rivedere queste istruzioni apri questa pagina con #istruzioni alla fine dell'indirizzo.</p>
+</main>
+</body>
+</html>
